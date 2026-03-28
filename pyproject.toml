@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rag-pathology"
+version = "0.1.0"
+description = "Diagnose RAG pipeline failures by type and location. Four Soils classification. Epistemic mismatch detection."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [
+    { name = "Richmond Owusu Duah", email = "Rowusuduah@users.noreply.github.com" }
+]
+keywords = [
+    "rag", "retrieval", "augmented", "generation", "diagnosis",
+    "llm", "ai", "testing", "pipeline", "evaluation"
+]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=7.0", "pytest-cov", "ruff"]
+
+[project.scripts]
+rag-pathology = "rag_pathology:_cli_main"
+
+[project.urls]
+Homepage = "https://github.com/Rowusuduah/rag-pathology"
+Repository = "https://github.com/Rowusuduah/rag-pathology"
+Issues = "https://github.com/Rowusuduah/rag-pathology/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["rag_pathology"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
